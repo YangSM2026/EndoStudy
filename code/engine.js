@@ -15,16 +15,25 @@ const intents={
  b:[['b4','补钙|维生素|维d'],['b2','低钙|甲旁减'],['b1','甲旁亢|高钙|pth'],['b3','骨密度|骨质疏松|骨折']],
  m:[['m3','血脂|胆固醇|ldl'],['m2','针|药|司美|替尔泊'],['m1','体重|肥胖|减重|减肥']]
 };
+// Apply educational context only to comparison-style readings, not independent red flags.
+function educationalComparison(input){
+ const cmp=/[<>≤≥]|小于|大于|不超过|不低于|不足|不到|低于|高于|超过/.test(input);
+ const educational=/^(?:科普|教材|例题|举例|假设|如果|若|当)|(?:诊断阈值|参考范围|作为阈值|定义|标准是)|(?:会怎样|有什么风险|是什么意思|属于几级|是几级|怎么办才对)[?？。]*$/.test(input);
+ const currentReading=/刚(?:刚|测|量)|(?:我|我们|家人|孩子|患者).{0,10}(?:现在|今天|实测|测到|测得)|(?:现在|目前|今天).{0,9}(?:显示|测得|读数|血糖)/.test(input);
+ return cmp&&educational&&!currentReading;
+}
 // Read measurements before the search normalizer removes punctuation.
 function glucoseReadings(raw) {
  const input=String(raw??'').normalize('NFKC').toLowerCase();
- const pattern=/(?:血糖(?:仪|机)?|血葡萄糖|指尖血(?:糖)?|\bglucose\b)[ \t]*(?:(?:现在|测出|测了|测得|量出|量了|刚测|刚刚|测量|显示|提示|读数|结果|只有|仅有|为|是|降到|低至|高达|值|等于|才|到了|到|约|目前|已经|变成|空腹|餐后\s*(?:2小时|两小时|2h)?|随机|[:=])[ \t]*){0,7}([+-]?\d+(?:[.,，]\d+)*)(?:[ \t]*(mg\s*\/?\s*dl|mmol\s*\/?\s*l|毫克\s*[/／每]\s*分升|毫摩尔\s*[/／每]\s*升)(?![a-z]))?/g;
+ const pattern=/(?:血糖(?:仪|机)?|血葡萄糖|指尖血(?:糖)?|\bglucose\b)[ \t]*(?:(?:现在|测出|测了|测得|量出|量了|刚测|刚刚|测量|显示|提示|读数|结果|只有|仅有|为|是|降到|低至|高达|值|等于|才|到了|到|约|目前|已经|变成|空腹|餐后\s*(?:2小时|两小时|2h)?|随机|[:=])[ \t]*){0,7}([<>][ \t]*=?|[≤≥]|小于等于|大于等于|不超过|不低于|不足|不到|低于|高于|小于|大于|超过)?[ \t]*([+-]?\d+(?:[.,，]\d+)*)(?:[ \t]*(mg\s*\/?\s*dl|mmol\s*\/?\s*l|毫克\s*[/／每]\s*分升|毫摩尔\s*[/／每]\s*升)(?![a-z]))?/g;
+ const educational=educationalComparison(input);
  const readings=[];
  for(const m of input.matchAll(pattern)){
   const tail=input.slice(m.index+m[0].length);
   // Don't mistake a time, percent, meal duration, or a comparison for a reading.
-  if(!m[2]&&/^\s*(?:[%％]|小时前|小时后|小时|分钟|点钟|点[半整]|\.\s*\d)/.test(tail))continue;
-  const token=m[1], unit=m[2]||'';
+  if(!m[3]&&/^\s*(?:[%％]|小时前|小时后|小时|分钟|点钟|点[半整]|\.\s*\d)/.test(tail))continue;
+  const cmp=(m[1]||'').replace(/\s/g,''), token=m[2], unit=m[3]||'';
+  if(cmp&&educational)continue;
   if(/^\s*(?:到|至|[-–—~～/])\s*\d/.test(tail) ||
      /^\s*[,，]\s+\d/.test(tail) ||
      (!unit&&/^\s*(?:[a-zμµ]|毫克|毫摩|克[/每])/.test(tail)) ||
@@ -34,7 +43,21 @@ function glucoseReadings(raw) {
   }
   let value=Number(token.replace(/[,，]/,'.'));
   if(!unit&&value>=16.65){readings.push({ambiguous:true});continue;}
-  if(/^(?:mg|毫克)/.test(unit))value/=18;
+  const isMg=/^(?:mg|毫克)/.test(unit);
+  if(cmp){
+   const upper=/^[<≤]|^(?:小于|不超过|不足|不到|低于)/.test(cmp);
+   const strictUpper=['<','小于','不到','不足','低于'].includes(cmp);
+   if(upper){
+    const limits=isMg?[54,70]:[3,3.9];
+    if(value<=limits[0])readings.push({bound:'markedLow'});
+    else if(value<limits[1]||(value===limits[1]&&strictUpper))readings.push({bound:'low'});
+    else readings.push({bound:'unclear'});
+   }else if(unit&&value>=(isMg?600:600/18))readings.push({bound:'extremeHigh'});
+   else if(unit&&value>=(isMg?300:16.65))readings.push({bound:'high'});
+   else readings.push({bound:'unclear'});
+   continue;
+  }
+  if(isMg)value/=18;
   readings.push({value});
  }
  return readings;
@@ -60,8 +83,12 @@ function triage(raw,last=''){
  const min=values.length?Math.min(...values):NaN,max=values.length?Math.max(...values):NaN;
  const loDisplay=yes(/血糖.{0,9}lo(?![a-z])/),hiDisplay=yes(/血糖.{0,9}(hi(?![a-z])|很高不降)/);
  const amb=readings.some(r=>r.ambiguous)||yes(/血糖.{0,9}(?:测不出|爆表)/);
- const conflicting=(min<3.9||loDisplay)&&(max>=16.65||hiDisplay);
- const low=loDisplay||yes(/低血糖|血糖低(?!密度)|血糖偏低|血糖太低|血糖过低|血糖很低/)||min<3.9||yes(/胰岛素.{0,10}(出汗|手抖|心慌)|出冷汗.{0,5}(手抖|心慌)/);
+ const hasBound=b=>readings.some(r=>r.bound===b);
+ const boundedLow=hasBound('low')||hasBound('markedLow'),extremeHigh=hasBound('extremeHigh');
+ const boundedHigh=hasBound('high')||extremeHigh;
+ const conflicting=(min<3.9||loDisplay||boundedLow)&&(max>=16.65||hiDisplay||boundedHigh);
+ const educational=educationalComparison(String(raw??'').normalize('NFKC').trim());
+ const low=loDisplay||(!educational&&yes(/低血糖|血糖低(?!密度)|血糖偏低|血糖太低|血糖过低|血糖很低/))||min<3.9||boundedLow||yes(/胰岛素.{0,10}(出汗|手抖|心慌)|出冷汗.{0,5}(手抖|心慌)/);
  const hypo='若是成人糖尿病患者，且完全清醒、吞咽安全，血糖低于 3.9 mmol/L（70 mg/dL）时可立即补约 15 克快速吸收的糖，15 分钟后复测，仍低可重复。无法安全吞咽时严禁喂食喂水。';
  const call='立即呼叫当地急救，请身边的人陪同，勿自行驾车。意识不清或吞咽困难时严禁喂食、喂水或喂药。';
  const crisis=adrenal&&/呕吐|吐了|在吐|吃不进|吃不下|吐药|吐出来|没法吃药|血压很低|腹泻|站不稳|极度乏力|血压下降|血压低|虚脱/.test(dangerous);
@@ -88,12 +115,14 @@ function triage(raw,last=''){
  if(!anti&&yes(/甲亢|graves|甲状腺药|甲状腺的药/) && /发烧|发热|高热|高烧|咽痛|嗓子痛|喉咙痛|嗓子疼|咽喉疼|咽喉痛/.test(dangerous))return red('请尽快就医并核对甲状腺药物','请立即核对所用药物。如正在使用甲巯咪唑或丙硫氧嘧啶，需要立刻就医查血常规及分类，在医生确认安全前暂停该抗甲状腺药。若高热伴心跳明显加快、躁动或意识异常，立即呼叫当地急救。','ht thyred');
  if(thyWarn)return red('抗甲状腺药警示 · 立即就医','如果正在服用甲巯咪唑、卡比马唑或丙硫氧嘧啶，发热或明显咽痛需立即就医查血常规及白细胞分类，排除粒细胞缺乏。在医生确认安全前暂停该抗甲状腺药。带药盒和末次服药时间。这条警示不适用于优甲乐。','ht');
  if((anti&&yes(/黄疸|眼睛黄|皮肤黄|尿色深|浓茶色/))||yes(/(?:甲状腺|甲旁|颈部).{0,9}(?:术后|手术).{0,9}(?:发麻|麻木|抽筋|手麻|嘴麻)/))return red('请立即就医','可能需要紧急检查。请带药物清单和手术资料，立即联系治疗团队或到急诊评估。若呼吸困难、明显痉挛或意识异常，立即呼叫急救。','ht lowca emer');
- if(conflicting||(amb&&!(min<3.9||max>=16.65)))return red('请立即核对血糖读数和单位','读数、单位或多个数值之间的关系不明确，不能据此判断是偏低还是偏高。请立即核对仪器原始显示，尽快复测并联系医疗团队。若意识改变、吞咽困难、呼吸异常或明显不适，立即呼叫当地急救。不要根据猜测自行调整药量。','hypo dka sq');
- if(max>=16.65||hiDisplay)return red('血糖可能明显升高','立刻核对单位并复测，尽快联系医疗团队。血糖持续在约 16.7 mmol/L（300 mg/dL）以上、酮体高、呕吐、嗜睡或呼吸异常时立即急诊。不要自行追加剂量。','dka hhs');
+ if(conflicting||(amb&&!(min<3.9||max>=16.65||boundedLow||boundedHigh)))return red('请立即核对血糖读数和单位','读数、单位或多个数值之间的关系不明确，不能据此判断是偏低还是偏高。请立即核对仪器原始显示，尽快复测并联系医疗团队。若意识改变、吞咽困难、呼吸异常或明显不适，立即呼叫当地急救。不要根据猜测自行调整药量。','hypo dka sq');
+ if(extremeHigh)return red('血糖读数极高 · 立即急诊','如果这是当前读数，请立即到急诊评估，不要等待问答或反复测量。若有嗜睡、意识改变或呼吸异常，请立即呼叫当地急救。不要自行追加药量。','dka hhs emer');
+ if(max>=16.65||hiDisplay||boundedHigh)return red('血糖可能明显升高','立刻核对单位并复测，尽快联系医疗团队。血糖持续在约 16.7 mmol/L（300 mg/dL）以上、酮体高、呕吐、嗜睡或呼吸异常时立即急诊。不要自行追加剂量。','dka hhs');
  if(low) {
  if(yes(/儿童|孩子|婴儿|宝宝|新生儿|小孩|小朋友|(?:^|[^0-9])(?:[0-9]|1[0-7])岁/) && !yes(/成人/))return red('低血糖需要及时处理','立即测血糖并请家属陪同。儿童按儿科团队给的低血糖应急方案处理，不要照搬成人补糖量。不能吞咽、神志异常、持续低血糖或没有安全处理条件时立即呼叫当地急救，不要强行喂食。','hypo sq');
- if(min<3.0||loDisplay||yes(/低血糖.{0,4}(严重|反复)|血糖.{0,9}测不出来/))return red('可能为明显低血糖','立即请身边人协助，寻求紧急医疗帮助。'+hypo+' 如意识改变或不能迅速缓解，立即呼叫当地急救。','hypo sq dmlow');
+ if(min<3.0||hasBound('markedLow')||loDisplay||yes(/低血糖.{0,4}(严重|反复)|血糖.{0,9}测不出来/))return red('可能为明显低血糖','立即请身边人协助，寻求紧急医疗帮助。'+hypo+' 如意识改变或不能迅速缓解，立即呼叫当地急救。','hypo sq dmlow');
  return {kind:'answer',id:'e1',alert:true};}
+ if(hasBound('unclear'))return red('请核对实际血糖读数','不等号只给出了范围的一端，不能据此判断实际读数是否正常。请核对仪器完整读数和单位，必要时立即复测；若出现意识改变、吞咽困难或呼吸异常，立即呼叫当地急救。','hypo dka emer','guard');
  if(yes(/给我开药|甲巯咪唑怎么吃|胰岛素怎么打|胰岛素打多大|多打一针|打多少针|吃多少片|多打一个|少打一个|减一片|加一片|帮我开药|开个药|开药给我|开点药|断胰岛素|停打|停服|停吃|吃几颗|该怎么调|该吃哪种药|多吃一片|换成什么药|用什么药|注射几|剂量|一次吃几|一日几|减几|加几|多打几个|用几支|减到|加到|能否停|能换药|如何停|可否停|可以不打|怎么停|能否换|停一停|(用|打|吃|服|注射|减|加|停|换|补|调).{0,8}(多少|几(片|毫克|粒|针|单位)|多大剂量|几个单位|mg|毫升|毫克|单位)|多少(片|量|单位|剂量|毫克|mg)|剂量|用量|加量|减量|调药|改药|停药|停用|停针|能停|能不能停|自己停|自行停|要停|停掉|可以停|停一下|停几天|可以不吃|能不吃|漏吃|漏服|忘吃|补服|漏打|该吃什么药|开什么药|吃什么药|开处方|换药|改成|改用|能停|可不可以停|该不该吃|能不能吃.{0,5}(药|片)|能不能打针|能不能打胰岛素|怎么减药|怎么加药|怎么打针|打几|药怎么吃|处方给我|药方|停.{0,5}(药|胰岛素|优甲乐|激素|甲巯咪唑|泼尼松)|药量|停了|停不|每天几次|自行调整|如何调整|几毫克/))
  return red('请让开药团队核对','这里不能决定个人用药、加减量、停换药或漏服补救。不要自行调整或加倍补服。请尽快联系原处方医生或药师，提供药品全名、规格、末次用药时间和不适。胰岛素或长期糖皮质激素不能随意中断。误服过量或出现严重不适请立即急诊。','gl dmt2 emer','guard');
  if(yes(/我的血糖.{0,4}[0-9]|[0-9].{0,6}(是糖尿病吗|算糖尿病吗|是甲亢吗|是甲减吗|是肢大吗|怎么治|能确诊吗)|^血糖[0-9]|[0-9].{0,5}(正常吗|正常么|严不严重|严重吗|严重不|要吃药吗|有问题吗)|确诊我|帮我诊断|我得了什么|我的诊断|帮我看.{0,3}(报告|化验)|是不是得了|我到底得|诊断一下|给我诊断|什么病啊|什么病呢|我这是啥病|我是什么病|诊断我|我有没有|能活几年|我能活多久/))

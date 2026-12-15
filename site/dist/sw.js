@@ -1,6 +1,6 @@
 'use strict';
 const PREFIX='endostudy-'+self.registration.scope+'::';
-const CACHE=PREFIX+'7a618dc0ac02';
+const CACHE=PREFIX+'8fa29848bae8';
 const files=['./','./index.html','./patient.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);

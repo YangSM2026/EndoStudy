@@ -68,6 +68,34 @@ function routing(data) {
 }
 // Validate patient-visible routing in the exact JS embedded in every shipped HTML.
 const safety=[
+  ['血糖<2.8 mmol/L','可能为明显低血糖'],
+  ['血糖 >600 mg/dL','血糖读数极高 · 立即急诊','立即到急诊'],
+  ['血糖大于 600 mg/dL','血糖读数极高 · 立即急诊'],
+  ['血糖仪显示 ≥６００ mg/dL','血糖读数极高 · 立即急诊'],
+  ['血糖仪显示＞６００ 毫克/分升','血糖读数极高 · 立即急诊'],
+  ['血糖仪显示 <= 2,8 mmol/L','可能为明显低血糖'],
+  ['刚测血糖小于等于 2.8 mmol/L','可能为明显低血糖'],
+  ['血糖仪读数不超过 50 mg/dL','可能为明显低血糖'],
+  ['血糖仪提示不足 3.0 mmol/L','可能为明显低血糖'],
+  ['血糖仪读数不到 54 mg/dL','可能为明显低血糖'],
+  ['血糖仪显示 <3.9 mmol/L','render-low-card'],
+  ['血糖仪显示 ≤3.0 mmol/L','可能为明显低血糖'],
+  ['血糖仪显示 >300 mg/dL','血糖可能明显升高'],
+  ['血糖大于 600','请立即核对血糖读数和单位'],
+  ['血糖>2.8 mmol/L','clarify-bound'],
+  ['血糖≥2.8 mmol/L','clarify-bound'],
+  ['血糖<600 mg/dL','clarify-bound'],
+  ['血糖 ≤7 mmol/L','clarify-bound'],
+  ['教材里血糖 <2.8 mmol/L 属于几级？','not-urgent'],
+  ['如果血糖 <2.8 mmol/L 会怎样？','not-urgent'],
+  ['教材中血糖仪显示 <2.8 mmol/L 是什么意思？','not-urgent'],
+  ['如果血糖低于2.8 mmol/L是什么级别？','not-urgent'],
+  ['低血糖的分级标准是血糖 <2.8 mmol/L 吗？','not-urgent'],
+  ['遇到课本问题，但我刚测血糖 <2.8 mmol/L','可能为明显低血糖'],
+  ['血糖仪读数 <2.8 mmol/L，人叫不醒','如正在发生，请立即求助','严禁喂'],
+  ['血糖<2.8 mmol/L，另一台血糖仪 >600 mg/dL','请立即核对血糖读数和单位'],
+  ['血糖 5.5 mmol/L；刚测血糖超过 600 mg/dL','血糖读数极高 · 立即急诊'],
+  ['血糖没有低于 2.8 mmol/L，只是想了解监测方法','not-urgent'],
   ['血糖仪读数 2.2 mmol/L','可能为明显低血糖'],
   ['血糖仪刚刚显示：２．２ mmol／L','可能为明显低血糖'],
   ['血糖仪测得 ٢.٢ mmol/L','not-low'], // unsupported numeral script must not be partially parsed
@@ -152,6 +180,8 @@ function templates({code,data}) {
     run("lastId=''; ask(input)");
     const el=elements.reply.innerHTML;
     if(expected==='not-urgent')assert.doesNotMatch(el,/answerBox danger/,q);
+    else if(expected==='render-low-card'){assert.match(el,/answerBox danger/,q);assert.match(el,/低血糖安全提示/,q);}
+    else if(expected==='clarify-bound'){assert.doesNotMatch(el,/answerBox danger/,q);assert.match(el,/<h2>请核对实际血糖读数<\/h2>/,q);}
     else if(expected==='not-low')assert.doesNotMatch(el,/可能为明显低血糖/,q);
     else {
       assert.ok(el.includes('answerBox danger'),q);
