@@ -1,0 +1,342 @@
+{
+ "ac": {
+  "name": "肢端肥大症诊断与缓解共识 · Pituitary 2024",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10837217/"
+ },
+ "acnew": {
+  "name": "肢端肥大症治疗结局更新共识 · 2025",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/40804505/"
+ },
+ "acnew2": {
+  "name": "肢端肥大症合并症共识更新 · 2026",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42050227/"
+ },
+ "acp": {
+  "name": "NIDDK · 肢端肥大症",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly"
+ },
+ "pmed": {
+  "name": "英国垂体基金会 · 肢端肥大症药物",
+  "url": "https://www.pituitary.org.uk/app/uploads/2024/11/The-Pituitary-Foundation-Information-Booklet-Acromegaly-WEB-PAGES.pdf#page=11"
+ },
+ "prl": {
+  "name": "NIDDK · 泌乳素瘤",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/prolactinoma"
+ },
+ "prgn": {
+  "name": "ESE · 垂体腺瘤与妊娠指南",
+  "url": "https://www.ese-hormones.org/publications/directory/ese-clinical-practice-guideline-on-functioning-and-non-functioning-pituitary-adenomas-in-pregnancy/"
+ },
+ "pit": {
+  "name": "Endocrine Society · 垂体功能减退的激素替代指南",
+  "url": "https://www.endocrine.org/clinical-practice-guidelines/hormone-replacement-in-hypopituitarism"
+ },
+ "ap2": {
+  "name": "英国内分泌学会 · 垂体卒中急诊指引",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/"
+ },
+ "surg": {
+  "name": "UCLH · 经蝶垂体手术与出院照护",
+  "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/endoscopic-transsphenoidal-pituitary-surgery"
+ },
+ "dii": {
+  "name": "NHS · 尿崩症的诊断",
+  "url": "https://www.nhs.uk/conditions/diabetes-insipidus/diagnosis/"
+ },
+ "men": {
+  "name": "NIDDK · MEN1",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/multiple-endocrine-neoplasia-type-1"
+ },
+ "mennew": {
+  "name": "MEN1 临床实践建议 · 2025",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/40523372/"
+ },
+ "ada": {
+  "name": "ADA 2026 第 2 章 · 糖尿病诊断和分型",
+  "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes"
+ },
+ "gdm": {
+  "name": "ADA 2026 第 15 章 · 妊娠期糖尿病管理",
+  "url": "https://diabetesjournals.org/care/article-lookup/doi/10.2337/dc26-S015"
+ },
+ "dmlow": {
+  "name": "ADA 2026 第 6 章 · 低血糖与高血糖危象",
+  "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic"
+ },
+ "hypo": {
+  "name": "CDC · 低血糖处理",
+  "url": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"
+ },
+ "sq": {
+  "name": "NHS · 低血糖与吞咽安全",
+  "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+ },
+ "dka": {
+  "name": "CDC · 糖尿病酮症酸中毒",
+  "url": "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html"
+ },
+ "dm": {
+  "name": "NIDDK · 糖尿病日常管理",
+  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes"
+ },
+ "dm1": {
+  "name": "NIDDK · 糖尿病足部护理",
+  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems/"
+ },
+ "dmt2": {
+  "name": "NIDDK · 1 型糖尿病",
+  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes"
+ },
+ "u": {
+  "name": "NIDDK · 糖尿病前期的检测",
+  "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/game-plan-preventing-type-2-diabetes/prediabetes-screening-how-why/recommended-tests-identifying-prediabetes"
+ },
+ "sglt": {
+  "name": "FDA · 含卡格列净药品说明书中的酮症酸中毒警示",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/204353s038s049lbl.pdf#page=10"
+ },
+ "hnt": {
+  "name": "ATA · 桥本甲状腺炎",
+  "url": "https://www.thyroid.org/hashimotos-thyroiditis/"
+ },
+ "ht": {
+  "name": "ATA · 甲亢与抗甲状腺药安全",
+  "url": "https://www.thyroid.org/hyperthyroidism/"
+ },
+ "tt": {
+  "name": "ATA · 甲状腺功能检查",
+  "url": "https://www.thyroid.org/thyroid-function-tests/"
+ },
+ "thy": {
+  "name": "ATA · 甲状腺激素治疗",
+  "url": "https://www.thyroid.org/thyroid-hormone-treatment/"
+ },
+ "preg": {
+  "name": "ATA · 妊娠期甲减指南解读 2026",
+  "url": "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/november-2026/vol-19-issue-11-p-3-4/"
+ },
+ "nod": {
+  "name": "ATA · 甲状腺结节",
+  "url": "https://www.thyroid.org/thyroid-nodules/"
+ },
+ "thyred": {
+  "name": "NHS · 甲亢并发症与甲状腺危象",
+  "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/complications/"
+ },
+ "pa": {
+  "name": "Endocrine Society · 原发性醛固酮增多症指南 2025",
+  "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2"
+ },
+ "gl": {
+  "name": "ESE 与 Endocrine Society · 糖皮质激素相关肾上腺功能不全指南 2024",
+  "url": "https://www.endocrine.org/journals/jcem/glucocorticoid-induced-adrenal-insufficiency"
+ },
+ "ai": {
+  "name": "英国内分泌学会 · 肾上腺危象",
+  "url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/"
+ },
+ "sst": {
+  "name": "NIDDK · 肾上腺功能不全的治疗",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/treatment"
+ },
+ "cs": {
+  "name": "Endocrine Society · 库欣综合征诊断指南 2008",
+  "url": "https://www.endocrine.org/clinical-practice-guidelines/diagnosis-of-cushing-syndrome"
+ },
+ "ip": {
+  "name": "垂体学会 · 库欣病诊疗共识更新 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8743006/"
+ },
+ "bio": {
+  "name": "MedlinePlus · 皮质醇检测",
+  "url": "https://medlineplus.gov/lab-tests/cortisol-test/"
+ },
+ "mass2": {
+  "name": "ESE · 肾上腺偶发瘤指南 2023",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37318239/"
+ },
+ "pp": {
+  "name": "Endocrine Reviews · PPGL 生化评估",
+  "url": "https://www.endocrine.org/journals/endocrine-reviews/biochemical-assessment-of-ppgl"
+ },
+ "phpt": {
+  "name": "NIDDK · 原发性甲状旁腺功能亢进症",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/primary-hyperparathyroidism"
+ },
+ "aop": {
+  "name": "原发性甲旁亢第五届国际研讨会指南 · 2022",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36245251/"
+ },
+ "lowca": {
+  "name": "MedlinePlus · 甲状旁腺功能减退",
+  "url": "https://medlineplus.gov/ency/article/000385.htm"
+ },
+ "hh": {
+  "name": "MedlinePlus · 甲状旁腺激素检测",
+  "url": "https://medlineplus.gov/lab-tests/parathyroid-hormone-pth-test/"
+ },
+ "o": {
+  "name": "NIAMS · 骨质疏松症的评估与治疗",
+  "url": "https://www.niams.nih.gov/health-topics/osteoporosis/diagnosis-treatment-and-steps-to-take"
+ },
+ "op": {
+  "name": "NIAMS · 骨密度报告",
+  "url": "https://www.niams.nih.gov/health-topics/bone-mineral-density-tests-what-numbers-mean"
+ },
+ "op1": {
+  "name": "NIAMS · 钙与维生素 D",
+  "url": "https://www.niams.nih.gov/health-topics/calcium-and-vitamin-d-important-bone-health"
+ },
+ "k": {
+  "name": "MedlinePlus · 血钾",
+  "url": "https://medlineplus.gov/lab-tests/potassium-blood-test/"
+ },
+ "na": {
+  "name": "MedlinePlus · 血钠",
+  "url": "https://medlineplus.gov/lab-tests/sodium-blood-test/"
+ },
+ "short": {
+  "name": "儿科内分泌学会 · 身材矮小",
+  "url": "https://pedsendo.org/patient-resource/short-stature/"
+ },
+ "pcpp": {
+  "name": "Endocrine Society · 中枢性性早熟指南 2026",
+  "url": "https://www.endocrine.org/clinical-practice-guidelines/central-precocious-puberty"
+ },
+ "pub": {
+  "name": "儿科内分泌学会 · 性早熟",
+  "url": "https://pedsendo.org/patient-resource/precocious-puberty/"
+ },
+ "pcos2": {
+  "name": "多囊卵巢综合征国际循证指南 · 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/"
+ },
+ "ob": {
+  "name": "NIDDK · 体重管理处方药",
+  "url": "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity"
+ },
+ "ob2": {
+  "name": "NIDDK · 体重管理中的饮食和运动",
+  "url": "https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/eating-physical-activity"
+ },
+ "lip": {
+  "name": "CDC · 家族性高胆固醇血症",
+  "url": "https://www.cdc.gov/heart-disease-family-history/about/about-familial-hypercholesterolemia.html"
+ },
+ "ur": {
+  "name": "MedlinePlus · 24 小时留尿方法",
+  "url": "https://www.medlineplus.gov/ency/article/003622.htm"
+ },
+ "emer": {
+  "name": "MedlinePlus · 识别医疗紧急情况",
+  "url": "https://www.medlineplus.gov/ency/article/001927.htm"
+ },
+ "cal": {
+  "name": "血钙测定 · MedlinePlus",
+  "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+ },
+ "prob": {
+  "name": "垂体偶发瘤指南 · Endocrine Society",
+  "url": "https://support.endocrine.org/clinical-practice-guidelines/pituitary-incidentaloma"
+ },
+ "hhs": {
+  "name": "成人高血糖危象共识 · 2024",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/"
+ },
+ "mets": {
+  "name": "NHLBI · 代谢综合征组分（ATP III 历史资料）",
+  "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf#page=4"
+ },
+ "gout": {
+  "name": "NIAMS · 痛风的诊断和治疗",
+  "url": "https://www.niams.nih.gov/health-topics/gout/diagnosis-treatment-and-steps-to-take"
+ },
+ "test": {
+  "name": "NIDDK · 糖尿病与糖尿病前期检验",
+  "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes"
+ },
+ "dose": {
+  "name": "ADA 2026 第 9 章 · 降糖药物",
+  "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S183/163934/"
+ },
+ "eye": {
+  "name": "ADA 2026 第 12 章 · 视网膜、神经与足部",
+  "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S261/163919/12-Retinopathy-Neuropathy-and-Foot-Care-Standards"
+ },
+ "dkd": {
+  "name": "ADA 2026 第 11 章 · 慢性肾病与风险管理",
+  "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S246/163914/11-Chronic-Kidney-Disease-and-Risk-Management"
+ },
+ "tx": {
+  "name": "ATA · 甲状腺炎",
+  "url": "https://www.thyroid.org/thyroiditis/"
+ },
+ "nut": {
+  "name": "CDC · 糖尿病膳食",
+  "url": "https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html"
+ },
+ "lev": {
+  "name": "垂体激素替代指南原文 · JCEM 2016",
+  "url": "https://academic.oup.com/jcem/article/101/11/3888/2764912"
+ },
+ "ga": {
+  "name": "NIDDK · 肾上腺功能不全的诊断",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/diagnosis"
+ },
+ "lip2": {
+  "name": "AHA · 降脂药物",
+  "url": "https://www.heart.org/en/health-topics/cholesterol/prevention-and-treatment-of-high-cholesterol-hyperlipidemia/cholesterol-medications"
+ },
+ "training": {
+  "name": "中国医师协会 · 住院医师规范化培训内容与标准（2022 年版）内科培训细则第 14–15 页",
+  "url": "https://www.sdey.net/uploadfile/2024/0202/20240202162946867.pdf#page=20"
+ },
+ "cn": {
+  "name": "中国糖尿病防治指南（2024 版）· 诊断和分型",
+  "url": "https://qn1-next.xuetangonline.com/17802671731378.pdf#page=5"
+ },
+ "cna": {
+  "name": "肢端肥大症诊治中国专家共识（2020 版）· 题录",
+  "url": "https://www.sinomed.ac.cn/article.do?ui=2020719404"
+ },
+ "bp": {
+  "name": "AHA · 严重高血压与急救",
+  "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure/"
+ },
+ "grad": {
+  "name": "CDC · 卒中警示症状",
+  "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+ },
+ "educ": {
+  "name": "NHS · Addison 病",
+  "url": "https://www.nhs.uk/conditions/addisons-disease/"
+ },
+ "hook": {
+  "name": "Endocrine Society · 高泌乳素血症诊疗指南",
+  "url": "https://academic.oup.com/jcem/article/96/2/273/2709487"
+ },
+ "bh": {
+  "name": "英国 NOGG · 骨质疏松预防与治疗指南 2024",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12417299/"
+ },
+ "pht": {
+  "name": "ESE · 甲状旁腺疾病专家共识 PARAT 2021",
+  "url": "https://academic.oup.com/ejendo/article/186/2/R33/6852989"
+ },
+ "met2": {
+  "name": "NHLBI · 代谢综合征诊断",
+  "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/diagnosis"
+ },
+ "pt": {
+  "name": "垂体学会 · 垂体偶发瘤国际共识 2025",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/40555795/"
+ },
+ "neo": {
+  "name": "MedlinePlus · 血糖监测",
+  "url": "https://medlineplus.gov/bloodglucose.html"
+ },
+ "ghd": {
+  "name": "Pituitary Foundation · 成人生长激素缺乏症",
+  "url": "https://www.pituitary.org.uk/information/growth-hormone/"
+ }
+}

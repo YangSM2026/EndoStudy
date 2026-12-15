@@ -1,0 +1,198 @@
+肢端肥大症|肢大|acromegaly|acromegalic|生长激素腺瘤|生长激素瘤|GH腺瘤|GH瘤|somatotroph adenoma
+巨人症|gigantism
+生长激素|GH|growth hormone
+IGF-1|IGF1|IGF-I|IGFⅠ|胰岛素样生长因子|insulin-like growth factor
+生长激素缺乏|GHD|growth hormone deficiency
+生长抑素|somatostatin|SRL|奥曲肽|兰瑞肽|octreotide|lanreotide
+培维索孟|pegvisomant|培维索曼
+生长激素释放激素|GHRH
+泌乳素瘤|催乳素瘤|prolactinoma|泌乳素腺瘤|lactotroph adenoma
+泌乳素|催乳素|PRL|prolactin
+高泌乳素血症|高催乳素血症|hyperprolactinemia
+溴隐亭|bromocriptine|卡麦角林|cabergoline
+大分子泌乳素|macroprolactin
+垂体腺瘤|垂体瘤|PitNET|pituitary adenoma|pituitary tumor
+无功能腺瘤|垂体无功能|无功能垂体|nonfunctioning pituitary
+垂体卒中|pituitary apoplexy
+垂体炎|hypophysitis
+垂体柄|pituitary stalk|PSIS
+垂体功能减退|垂体前叶功能减退|垂体危象|hypopituitarism|垂体前叶功能低下|腺垂体功能减退
+垂体后叶|posterior pituitary|neurohypophysis
+下丘脑|hypothalamus|hypothalamic
+视野|visual field
+视交叉|optic chiasm
+磁共振|MRI|核磁|磁共振成像
+经蝶手术|经蝶|经鼻蝶|transsphenoidal
+放射治疗|放疗|radiotherapy
+海绵窦|cavernous sinus
+鞍区|sellar
+颅咽管瘤|craniopharyngioma
+拉氏囊肿|Rathke|拉特克
+尿崩症|尿崩|diabetes insipidus|AVP缺乏
+禁水试验|禁水|water deprivation
+去氨加压素|弥凝|DDAVP|desmopressin
+抗利尿激素|加压素|vasopressin|ADH|AVP
+渗透压|渗透浓度|osmolality
+多尿|polyuria
+烦渴|多饮|polydipsia
+SIADH|抗利尿激素分泌不当|inappropriate antidiuresis
+甲亢|甲状腺功能亢进|hyperthyroid|甲状腺毒症|thyrotoxicosis
+甲减|甲状腺功能减退|hypothyroid|甲状腺功能低下
+亚临床甲减|亚临床甲状腺功能减退|subclinical hypothyroidism
+桥本甲状腺炎|桥本|Hashimoto|慢性淋巴细胞性甲状腺炎
+亚急性甲状腺炎|亚甲炎|subacute thyroiditis
+甲状腺炎|thyroiditis
+Graves病|Graves|弥漫性毒性甲状腺肿
+甲状腺相关眼病|突眼|ophthalmopathy|orbitopathy
+甲状腺结节|thyroid nodule|甲状腺多发结节
+甲状腺肿|goiter
+甲状腺癌|thyroid carcinoma|thyroid cancer|甲状腺恶性
+甲状腺髓样癌|MTC|medullary thyroid
+甲状腺乳头状癌|PTC|papillary thyroid
+降钙素|calcitonin
+甲状腺危象|甲亢危象|thyroid storm
+促甲状腺激素|TSH|thyrotropin
+游离甲状腺素|FT4|free T4|free thyroxine
+三碘甲状腺原氨酸|FT3|T3|triiodothyronine
+甲状腺球蛋白|thyroglobulin
+TPOAb|抗甲状腺过氧化物酶抗体|TPO抗体|抗TPO|TPO antibodies
+TRAb|TR-Ab|TSH受体抗体|促甲状腺激素受体抗体
+TSH瘤|TSH腺瘤|促甲状腺激素腺瘤|TSH不适当|thyrotropinoma|TSHoma
+甲状腺激素抵抗|RTH|resistance to thyroid hormone
+左甲状腺素|优甲乐|levothyroxine|L-T4
+甲巯咪唑|他巴唑|methimazole|赛治
+丙硫氧嘧啶|PTU|propylthiouracil
+碘治疗|碘131|131I|I131|radioiodine
+细针穿刺|FNA|fine-needle aspiration
+生物素|biotin
+肾上腺|adrenal
+库欣综合征|库欣|Cushing|皮质醇增多症|柯兴|高皮质醇|hypercortisolism
+库欣病|Cushing disease|Cushing's disease
+异位ACTH|ectopic ACTH
+皮质醇|cortisol
+促肾上腺皮质激素|ACTH|corticotropin
+地塞米松抑制试验|地塞米松|DST|dexamethasone|小剂量Dex|大剂量Dex
+尿游离皮质醇|UFC|尿皮质醇|urinary free cortisol
+岩下静脉窦采血|岩下静脉窦|IPSS|BIPSS|petrosal sinus
+肾上腺皮质功能减退|肾上腺功能不全|肾上腺功能减退|Addison|肾上腺皮质功能不全|adrenal insufficiency|肾上腺皮质功能低下
+肾上腺危象|肾上腺皮质危象|adrenal crisis
+氢化可的松|hydrocortisone
+糖皮质激素|glucocorticoid|泼尼松
+先天性肾上腺皮质增生|CAH|congenital adrenal hyperplasia|21-OHD
+17羟孕酮|17-OHP|17α-OHP|17-hydroxyprogesterone
+肾上腺偶发瘤|肾上腺意外瘤|incidentaloma|肾上腺占位
+原发性醛固酮增多症|原醛|原发性醛固酮|primary aldosteronism|primary hyperaldosteronism
+醛固酮|aldosterone
+肾素|renin|PRA|RAAS
+醛固酮肾素比值|醛固酮/肾素|ARR|aldosterone-to-renin
+卡托普利试验|卡托普利|CCT|captopril
+肾上腺静脉取血|AVS|adrenal vein sampling|肾上腺静脉采血
+螺内酯|spironolactone
+嗜铬细胞瘤|嗜铬|PPGL|pheochromocytoma|副神经节瘤|paraganglioma
+儿茶酚胺|catecholamine
+甲氧基肾上腺素|甲氧基|metanephrine|MN|NMN
+高血压|hypertension
+Gitelman综合征|Gitelman
+低钾血症|低钾|hypokalemia
+高钾血症|高钾|hyperkalemia
+低钠血症|低钠|hyponatremia
+高钠血症|高钠|hypernatremia
+血钾|potassium
+血钠|sodium
+糖尿病|diabetes mellitus|diabetes|diabetic
+1型糖尿病|T1DM|type 1 diabetes|T1D
+2型糖尿病|T2DM|type 2 diabetes|T2D
+妊娠期糖尿病|妊娠糖尿病|gestational diabetes|GDM
+糖尿病前期|糖耐量受损|空腹血糖受损|prediabetes|IGT|IFG
+单基因糖尿病|MODY|monogenic diabetes|青少年发病的成人型糖尿病
+成人隐匿性自身免疫糖尿病|LADA|latent autoimmune diabetes
+低血糖|hypoglycemia|hypoglycemic
+胰岛素瘤|insulinoma
+Whipple三联征|Whipple|低血糖三联征
+高血糖|hyperglycemia
+糖尿病酮症酸中毒|酮症酸中毒|DKA|ketoacidosis
+高渗高血糖|高渗性昏迷|HHS|hyperosmolar
+酮体|ketones|酮症
+糖化血红蛋白|HbA1c|A1C|糖化血色素
+口服葡萄糖耐量试验|糖耐量|OGTT|oral glucose tolerance|葡萄糖耐量
+动态血糖监测|连续葡萄糖监测|CGM|continuous glucose monitoring|动态血糖
+空腹血糖|fasting glucose|FPG
+胰岛素|insulin
+胰岛素抵抗|insulin resistance
+C肽|C-peptide
+二甲双胍|metformin
+胰高血糖素|glucagon
+胰高血糖素瘤|glucagonoma
+GLP-1|胰高血糖素样肽|glucagon-like peptide
+肠促胰素|incretin|肠促胰岛素|GIP
+DPP-4|DPP4|二肽基肽酶
+SGLT2|格列净|SGLT-2
+糖尿病肾病|diabetic nephropathy|糖尿病肾脏病
+白蛋白尿|albuminuria|UACR
+视网膜病变|retinopathy
+周围神经病变|neuropathy|糖尿病神经病变
+糖尿病足|diabetic foot
+代谢综合征|metabolic syndrome
+肥胖|obesity|obese
+体质指数|BMI|体重指数|body mass index
+腰围|腰臀比|waist circumference
+减重|减肥|weight loss
+血脂异常|高脂血症|dyslipidemia|hyperlipidemia
+家族性高胆固醇血症|familial hypercholesterolemia
+低密度脂蛋白|LDL-C|LDL|low-density lipoprotein
+甘油三酯|triglyceride
+他汀|statin
+脂肪萎缩|lipodystrophy|脂肪营养不良
+睡眠呼吸暂停|sleep apnea|OSAHS
+甲状旁腺功能亢进|甲旁亢|甲状旁腺功能亢进|PHPT|hyperparathyroidism
+甲状旁腺功能减退|甲旁减|hypoparathyroidism
+甲状旁腺激素|PTH|parathyroid hormone|甲状旁腺素
+高钙血症|高钙|hypercalcemia
+低钙血症|低钙|hypocalcemia
+血钙|serum calcium
+尿钙|urinary calcium
+低磷血症|低磷|hypophosphatemia
+肿瘤性骨软化|TIO|tumor-induced osteomalacia|FGF23
+磷廓清试验|磷廓清|TmP/GFR|肾磷阈|TRP
+骨质疏松|osteoporosis
+骨密度|BMD|DXA|骨密度测定|bone mineral density
+脆性骨折|骨折|fracture
+佝偻病|rickets
+骨软化|osteomalacia
+骨纤维异常增殖|纤维结构不良|fibrous dysplasia
+成骨不全|osteogenesis imperfecta
+低碱性磷酸酶血症|hypophosphatasia
+维生素D|vitamin D|25OHD|25(OH)D
+双膦酸盐|bisphosphonate
+结石|肾结石|nephrolithiasis|kidney stones
+多发性内分泌腺瘤病|MEN1|MEN-1|MEN 1|多发性内分泌肿瘤|multiple endocrine neoplasia|MENⅠ
+MEN2|MEN 2|MEN-2|multiple endocrine neoplasia type 2
+神经内分泌肿瘤|neuroendocrine tumor|胰腺神经内分泌
+胃泌素瘤|gastrinoma
+基因检测|遗传咨询|genetic testing|genetic counseling
+性早熟|precocious puberty
+青春期延迟|青春期发育延迟|delayed puberty
+矮小症|矮小|short stature
+生长曲线|生长发育曲线|growth chart|百分位曲线
+骨龄|bone age
+特纳综合征|Turner|特纳
+性腺功能减退|性腺功能低下|hypogonadism
+闭经|amenorrhea
+多囊卵巢综合征|多囊卵巢|PCOS|polycystic ovary
+高雄激素|hyperandrogenism
+多毛|hirsutism
+月经|menstrual|menstruation
+生育|不孕|fertility|infertility
+妊娠|怀孕|pregnancy|pregnant
+绝经|menopause
+睾酮|testosterone
+雌二醇|estradiol
+黄体生成素|促黄体生成素|LH|luteinizing hormone
+促卵泡激素|卵泡刺激素|FSH|follicle-stimulating hormone
+曲普瑞林|triptorelin|GnRH
+激发试验|兴奋试验|stimulation test
+抑制试验|suppression test
+昼夜节律|日夜节律|circadian
+24小时尿|24h尿|24小时尿液|24-hour urine
+免疫测定|免疫分析|immunoassay
+质谱|mass spectrometry
