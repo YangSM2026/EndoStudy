@@ -66,6 +66,48 @@ function routing(data) {
   for(const [q,last,target] of follow)check(q,last,target);
   return data.cards.length+Object.values(sample).flat().length+follow.length;
 }
+// Validate patient-visible routing in the exact JS embedded in every shipped HTML.
+const safety=[
+  ['血糖仪读数 2.2 mmol/L','可能为明显低血糖'],
+  ['血糖仪刚刚显示：２．２ mmol／L','可能为明显低血糖'],
+  ['血糖仪测得 ٢.٢ mmol/L','not-low'], // unsupported numeral script must not be partially parsed
+  ['指尖血测出 35 mg / dL','可能为明显低血糖'],
+  ['血糖机显示 36 毫克/分升','可能为明显低血糖'],
+  ['血糖读数 2，8 毫摩尔/升','可能为明显低血糖'],
+  ['血糖 2,8 mmol/L','可能为明显低血糖'],
+  ['血糖 2,8','请立即核对血糖读数和单位'],
+  ['血糖 2,800 mg/dL','请立即核对血糖读数和单位'],
+  ['血糖 2, 8 mmol/L','请立即核对血糖读数和单位'],
+  ['血糖 2.2–8 mmol/L','请立即核对血糖读数和单位'],
+  ['血糖 7.1 mmol/L。现在血糖仪显示 2.2 mmol/L','可能为明显低血糖'],
+  ['血糖 2.2 mmol/L；血糖 22 mmol/L','请立即核对血糖读数和单位'],
+  ['血糖 25 mmol/L','血糖可能明显升高'],
+  ['血糖仪读数 320 mg/dL','血糖可能明显升高'],
+  ['血糖仪显示 LO','可能为明显低血糖'],
+  ['血糖仪显示 HI','血糖可能明显升高'],
+  ['血糖 55','请立即核对血糖读数和单位'],
+  ['血糖 25','请立即核对血糖读数和单位'],
+  ['血糖仪显示测不出来','请立即核对血糖读数和单位'],
+  ['血糖仪怎么用？目标范围是什么？','not-urgent'],
+  ['血糖仪读数 5.5 mmol/L','not-urgent'],
+  ['血糖仪读数 2.2 mMolar','请立即核对血糖读数和单位'],
+  ['血糖仪读数 -2.2 mmol/L','请立即核对血糖读数和单位'],
+  ['血糖仪读数 2.2 mg/dLfoo','请立即核对血糖读数和单位'],
+  ['血糖仪读数 2.2 mmol/L；另一台血糖仪显示 HI','请立即核对血糖读数和单位'],
+  ['血糖仪读数 7.1 mmol/L；待会测2小时血糖','not-urgent'],
+  ['药盒写达格列净，正在用。今天恶心，连续干呕，深大呼吸，血糖10。','如正在发生，请立即求助','酮症酸中毒'],
+  ['我在吃恩格列净，恶心且呼吸深大，血糖仪显示 8.1 mmol/L','如正在发生，请立即求助','酮症酸中毒'],
+  ['正在服用达格列净，没有连续干呕，也没有深大呼吸。血糖 8 mmol/L','not-urgent'],
+  ['用达格列净，没有干呕但呼吸深大','如正在发生，请立即求助'],
+  ['达格列净是什么药，读说明书想了解副作用','not-urgent'],
+  ['垂体瘤病人今天忽然头很痛，眼前全黑','如正在发生，请立即求助','神经急症'],
+  ['垂体微腺瘤，今天忽然头特别疼，眼前一片黑','如正在发生，请立即求助'],
+  ['有垂体瘤，没有突然头很痛，也没有眼前全黑。怎么复查？','not-urgent'],
+  ['垂体瘤患者没有发热，但忽然头很痛，眼前全黑','如正在发生，请立即求助'],
+  ['否认发热，垂体瘤，视力骤降','如正在发生，请立即求助'],
+  ['血糖仪读数 2,8 mmol/L，人叫不醒','如正在发生，请立即求助','严禁喂'],
+  ['孩子的血糖仪读数 2.8 mmol/L','低血糖需要及时处理'],
+];
 // Execute pure string templates against a small set of in-memory element stubs, independent of any browser.
 function templates({code,data}) {
   const elements={}, stored={};
@@ -105,6 +147,19 @@ function templates({code,data}) {
   run("ask('<img src=x onerror=1>');");
   assert.doesNotMatch(elements.reply.innerHTML,/<img/);
   assert.doesNotMatch(JSON.stringify(stored),/昏迷|onerror|术后多久复查/);
+  for(const [q,expected,detail] of safety) {
+    ctx.input=q;
+    run("lastId=''; ask(input)");
+    const el=elements.reply.innerHTML;
+    if(expected==='not-urgent')assert.doesNotMatch(el,/answerBox danger/,q);
+    else if(expected==='not-low')assert.doesNotMatch(el,/可能为明显低血糖/,q);
+    else {
+      assert.ok(el.includes('answerBox danger'),q);
+      assert.ok(el.includes('<h2>'+expected+'</h2>'),q+' / '+el.slice(0,320));
+    }
+    if(detail)assert.ok(el.includes(detail),q);
+    if(/叫不醒|孩子的/.test(q))assert.doesNotMatch(el,/15 克/,q);
+  }
   return pages.length;
 }
 for(const file of ['out/内分泌速查.html','out/内分泌患者问答.html','site/dist/index.html','site/dist/patient.html']){
@@ -114,6 +169,7 @@ for(const file of ['out/内分泌速查.html','out/内分泌患者问答.html','
 const sw=read('site/dist/sw.js');new vm.Script(sw);
 assert.ok(!sw.includes('CACHEID'));
 for(const name of ['index.html','patient.html','manifest.webmanifest','icon-192.png','icon-512.png'])assert.ok(sw.includes('./'+name)&&fs.existsSync(path.join(root,'site/dist',name)));
+console.log('急症与读数新增回归：每个成品 '+safety.length+' 条，检查实际问答渲染。');
 console.log('离线资源清单、语法、公开文献引用、隐私字段核对通过。测试用例属于开发回归，不代表临床准确率。');
 
 // Exercise cache installation and offline retrieval with in-memory responses.
